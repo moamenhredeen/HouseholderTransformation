@@ -1,0 +1,116 @@
+=== QR Decomposition using Householder Transformations ===
+Input file: ./matrix.txt
+
+Reading matrix from file: ./matrix.txt
+Matrix dimension: 3x3
+Matrix successfully loaded.
+
+Original matrix A (3x3):
+A:
+    1.000000    2.000000    3.000000
+    4.000000    5.000000    6.000000
+    7.000000    8.000000    9.000000
+
+Initialization complete.
+Q0 = I (identity matrix)
+R0 = A
+
+=== Starting QR Decomposition ===
+
+=== Iteration 1 ===
+Step 1: Reduced column vector a_red
+a_red: [1.000000, 4.000000, 7.000000]
+
+Step 2: Coefficient gamma = 8.124038
+
+Step 3: Vector h = a_red + gamma * e1
+h: [9.124038, 4.000000, 7.000000]
+
+Step 4: Coefficient beta = ||h|| = 12.175717
+
+Step 5: Unit vector e = h / beta
+e: [0.749364, 0.328523, 0.574915]
+
+Step 5: Householder submatrix H_sub = I - 2*e*e^T
+H_sub:
+   -0.123091   -0.492366   -0.861640
+   -0.492366    0.784146   -0.377745
+   -0.861640   -0.377745    0.338946
+
+Step 6: Full Householder matrix H
+H:
+   -0.123091   -0.492366   -0.861640
+   -0.492366    0.784146   -0.377745
+   -0.861640   -0.377745    0.338946
+
+Step 7: Updated R matrix
+R:
+   -8.124038   -9.601136  -11.078234
+    0.000000   -0.085966   -0.171931
+    0.000000   -0.900440   -1.800879
+
+Step 8: Updated Q matrix
+Q:
+   -0.123091   -0.492366   -0.861640
+   -0.492366    0.784146   -0.377745
+   -0.861640   -0.377745    0.338946
+
+=== End of Iteration 1 ===
+
+=== Iteration 2 ===
+Step 1: Reduced column vector a_red
+a_red: [-0.085966, -0.900440]
+
+Step 2: Coefficient gamma = -0.904534
+
+Step 3: Vector h = a_red + gamma * e1
+h: [-0.990500, -0.900440]
+
+Step 4: Coefficient beta = ||h|| = 1.338612
+
+Step 5: Unit vector e = h / beta
+e: [-0.739945, -0.672667]
+
+Step 5: Householder submatrix H_sub = I - 2*e*e^T
+H_sub:
+   -0.095039   -0.995474
+   -0.995474    0.095039
+
+Step 6: Full Householder matrix H
+H:
+    1.000000    0.000000    0.000000
+    0.000000   -0.095039   -0.995474
+    0.000000   -0.995474    0.095039
+
+Step 7: Updated R matrix
+R:
+   -8.124038   -9.601136  -11.078234
+   -0.000000    0.904534    1.809068
+   -0.000000   -0.000000    0.000000
+
+Step 8: Updated Q matrix
+Q:
+   -0.123091    0.904534    0.408248
+   -0.492366    0.301511   -0.816497
+   -0.861640   -0.301511    0.408248
+
+=== End of Iteration 2 ===
+
+=== QR Decomposition Complete ===
+
+=== Verification: A = Q * R ===
+Q * R:
+Q*R:
+    1.000000    2.000000    3.000000
+    4.000000    5.000000    6.000000
+    7.000000    8.000000    9.000000
+
+Original A:
+A:
+    1.000000    2.000000    3.000000
+    4.000000    5.000000    6.000000
+    7.000000    8.000000    9.000000
+
+Maximum error: 1.776357e-15
+Verification successful: A = Q * R (within numerical precision)
+
