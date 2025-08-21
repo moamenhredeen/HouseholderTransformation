@@ -1,2 +1,8 @@
 cmake-build-debug/
 .idea/
+
+# Ninja build files
+.ninja_deps
+.ninja_log
+.ninja_status
+.ninja_warnings
