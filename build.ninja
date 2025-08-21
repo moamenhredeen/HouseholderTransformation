@@ -7,31 +7,36 @@ cxx = clang++
 cxxflags_base = -std=c++11 -Wall -Wextra -pedantic
 cxxflags_debug = $cxxflags_base -g -O0 -DDEBUG
 cxxflags_release = $cxxflags_base -O3 -DNDEBUG -march=native
-cxxflags = $cxxflags_debug
 objdir_debug = build/debug
 objdir_release = build/release
 
-# Build rules
-rule compile
-  command = $cxx $cxxflags -c $in -o $out
+rule compile_debug
+  command = $cxx $cxxflags_debug -c $in -o $out
   description = Compiling $in
 
-rule link
-  command = $cxx $cxxflags $in -o $out
+rule link_debug
+  command = $cxx $cxxflags_debug $in -o $out
   description = Linking $out
 
 # Debug build targets
-build $objdir_debug/main.o: compile main.cpp
-build $objdir_debug/QRDecomposition.o: compile QRDecomposition.cpp
-build main_debug: link $objdir_debug/main.o $objdir_debug/QRDecomposition.o
+build $objdir_debug/main.o: compile_debug main.cpp
+build $objdir_debug/QRDecomposition.o: compile_debug QRDecomposition.cpp
+build main_debug: link_debug $objdir_debug/main.o $objdir_debug/QRDecomposition.o
+
+
+rule compile_release
+  command = $cxx $cxxflags_release -c $in -o $out
+  description = Compiling $in
+
+rule link_release
+  command = $cxx $cxxflags_release $in -o $out
+  description = Linking $out
 
 # Release build targets  
-build $objdir_release/main.o: compile main.cpp | $objdir_release
-    cxxflags = $cxxflags_release
-build $objdir_release/QRDecomposition.o: compile QRDecomposition.cpp | $objdir_release
-    cxxflags = $cxxflags_release
-build main: link $objdir_release/main.o $objdir_release/QRDecomposition.o
-    cxxflags = $cxxflags_release
+build $objdir_release/main.o: compile_release main.cpp 
+build $objdir_release/QRDecomposition.o: compile_release QRDecomposition.cpp 
+build main: link_release $objdir_release/main.o $objdir_release/QRDecomposition.o
+
 
 # Convenience targets
 build debug: phony main_debug
